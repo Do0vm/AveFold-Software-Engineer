@@ -3,93 +3,324 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- PERSONALIZE: Edit this block to update the profile (including initials and link destinations). -->
+  <script>
+  // PROFILE DATA: edit this block to personalise the card and terminal.
+  const PROFILE_DATA = {
+        name:'Gregory Dearham', role:'AI / Agent Architect', initials:'GD',
+        location:'Johannesburg, South Africa · Remote · Available immediately',
+        email:'gregory.dearham@gmail.com', github:'https://github.com/Do0vm/', portfolio:'https://3d-web-portfolio60.aura.build',
+        profile:'AI / agent architect who builds guardrailed AI agents: permissions enforced in code, evals and red-team testing, RAG, MCP integrations and local AI. Background in shipping web platforms end to end, IT support and project management. Pursuing Microsoft AB-100 (Agentic AI Business Solutions Architect).',
+        skills:[
+          {name:'Agent harness design',detail:'Allow / ask / deny permissions, guards, hooks'},
+          {name:'RAG',detail:'Hybrid BM25 + vector, data-class limits, injection quarantine'},
+          {name:'MCP servers',detail:'Tool discovery and version pinning'},
+          {name:'Evals & red teaming',detail:'Adversarial evaluation and release checks'},
+          {name:'AI governance & ALM',detail:'Release gates and hash-chained change logs'},
+          {name:'Local AI',detail:'Ollama and Claude API'},
+          {name:'Python / JavaScript / Node / SQLite',detail:'Application and data tooling'},
+          {name:'CI',detail:'Linux and Windows with GitHub Actions'}
+        ],
+        projects:[
+          {name:'Harness Forge OS',detail:'13 templates; code-enforced permissions (unknown tools denied); RAG injection quarantine; MCP version/hash pins; G1–G3 release gates and hash-chained log; Forge Copilot proposals require APPLY; CI green on Linux and Windows; 0 red-team attacks got through; Python standard library only.'},
+          {name:'ENDOCORE',detail:'Node / SQLite health-monitoring prototype using simulated patients (not a medical device); MCP discovery; consent-gated k-anonymous research data; guarded local-AI narrator; TOTP 2FA; AES-GCM; FHIR/HL7; 95 tests; forecast warned 12 of 14 lows with 15-minute median lead.'},
+          {name:'Ghost Cam',detail:'WiFi and browser sonar motion sensing, Kalman tracker, local Ollama assistant.'},
+          {name:'Blender Local AI',detail:'Ollama scene-building add-on; AST code gate; 20 allow/block tests.'},
+          {name:'AI Architect Academy',detail:'17-module interactive course on agents, harnesses, MCP, RAG, deployment, and governance — do0vm.github.io/ai-architect-academy.'}
+        ],
+        experience:[
+          '2020–now  Founder & Product Developer — KiffLeads (RAPTOR): ops platform for private-security drone teams; live HTTP telemetry and RTMP video dashboards, alerts and escalation, SHA-256 evidence digests, audit trails, PDF reports; delivered end to end.',
+          '2024–now  Project Manager & Web Graphics — The Clock DigiSol.',
+          '2024–now  Freelance / Contract Web Developer — South African and international clients.',
+          '2023–2024  Remote IT Support & Admin — Story Oasis.',
+          '2022–2023  IT Tech Consultant — Story Oasis.',
+          '2020–2022  Student Support Assistant — Vivace Kids.'
+        ],
+        certifications:['Microsoft AB-100: Agentic AI Business Solutions Architect (in progress)','Google IT Support Professional Certificate','Microsoft Fundamentals','MD-100: Windows Client'],
+        education:['Diploma in 3D Animation & VFX — Open Window (NQF Level 5)','National Senior Certificate (Matric)'],
+        languages:['English (native)','Afrikaans (fluent)','French (basic)'],
+        demonstrates:[
+          '                   Agent  Guard  RAG  MCP  Evals  Govern  LocalAI',
+          'Harness Forge OS     (#)    (#)   (#)  (#)   (#)    (#)     (#)',
+          'ENDOCORE             ( )    (#)   ( )  (#)   (#)    (#)     (#)',
+          'Ghost Cam            (#)    (#)   ( )  ( )   ( )    ( )     (#)',
+          'Blender Local AI     ( )    (#)   ( )  ( )   (#)    ( )     (#)'
+        ],
+        checks:[
+          {label:'ENDOCORE unit tests',bar:'|##############################|',value:'95'},
+          {label:'Forge self-test steps',bar:'|###########                   |',value:'34'},
+          {label:'Blender code-gate tests',bar:'|######                        |',value:'20'},
+          {label:'ENDOCORE forecast (sim)',bar:'|#########################-----|',value:'12/14 lows warned'}
+        ]
+  };
+  </script>
+
   <script>
     (() => {
-      let choice;
-      try { choice = localStorage.getItem('profile-theme'); } catch (_) {}
-      const theme = choice === 'light' || choice === 'dark' ? choice
+      let saved;
+      try { saved = localStorage.getItem('profile-theme'); } catch (_) {}
+      document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved
         : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.dataset.theme = theme;
     })();
   </script>
-  <title>Gregory Dearham — Profile</title>
+  <title>Profile Terminal</title>
   <style>
     :root {
-      color-scheme: light;
-      --page: #f2f6f5; --card: #fff; --ink: #20312e; --muted: #52645f;
-      --accent: #087568; --accent-ink: #fff; --soft: #e7f2ef; --line: #cbd9d5;
-      --shadow: 0 18px 55px rgb(26 54 47 / 12%); --focus: #075ee8;
+      color-scheme:light;
+      --page:#000; --card:#fff; --ink:#000; --muted:#202020; --line:#000;
+      --accent:#000; --accent-ink:#fff; --accent-hover:#202020; --focus-inner:#fff; --focus-outer:#000;
+      --shadow:0 18px 55px #ffffff20; --press-shadow:0 0 10px #ffffff55;
+      --terminal-bg:#000; --terminal-ink:#fff; --terminal-border:#fff8;
+      --terminal-control:#000; --terminal-control-ink:#fff; --terminal-hover:#202020;
+      --terminal-scroll-thumb:#fff; --terminal-scroll-track:#000;
+      --toast-bg:#000; --toast-ink:#fff; --toast-border:#fff;
     }
     :root[data-theme="dark"] {
-      color-scheme: dark;
-      --page: #121a19; --card: #202c2a; --ink: #f0f5f3; --muted: #bdcbc7;
-      --accent: #58c6ae; --accent-ink: #102622; --soft: #293d38; --line: #455853;
-      --shadow: 0 18px 55px rgb(0 0 0 / 30%); --focus: #9bbdff;
+      color-scheme:dark;
+      --card:#000; --ink:#fff; --muted:#f2f2f2; --line:#fff;
+      --accent:#fff; --accent-ink:#000; --accent-hover:#e6e6e6; --focus-inner:#000; --focus-outer:#fff;
+      --shadow:0 18px 55px #ffffff18;
     }
-    * { box-sizing: border-box; }
-    body { min-height: 100vh; margin: 0; padding: 24px; display: grid; place-items: center;
-      background: var(--page); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
-      transition: background-color .25s, color .25s; }
-    .wrap { width: min(100%, 480px); }
-    header { display: flex; justify-content: flex-end; margin-bottom: 14px; }
-    .card { padding: clamp(24px, 7vw, 38px); border: 1px solid var(--line); border-radius: 24px;
-      background: var(--card); box-shadow: var(--shadow); }
-    .intro { display: flex; align-items: center; gap: 18px; min-width: 0; }
-    .avatar { display: grid; place-items: center; flex: 0 0 68px; width: 68px; height: 68px;
-      border-radius: 50%; background: var(--soft); color: var(--accent); font-size: 21px; font-weight: 800; }
-    h1 { margin: 0; font-size: clamp(25px, 7vw, 34px); line-height: 1.15; letter-spacing: -.04em; overflow-wrap: anywhere; }
-    .role { margin: 5px 0 0; color: var(--muted); }
-    .bio { margin: 24px 0; color: var(--muted); }
-    h2 { margin: 0 0 12px; font-size: 12px; letter-spacing: .11em; text-transform: uppercase; }
-    .skills { display: flex; flex-wrap: wrap; gap: 9px; margin: 0; padding: 0; list-style: none; }
-    .skills li { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px;
-      background: var(--soft); color: var(--ink); font-size: 13px; font-weight: 650;
-      transition: transform .18s, border-color .18s; }
-    .skills li:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-    a, .toggle { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 9px 15px; border: 1px solid var(--accent); border-radius: 12px; background: var(--accent);
-      color: var(--accent-ink); font: 650 14px system-ui, sans-serif; text-decoration: none; cursor: pointer;
-      transition: transform .18s, filter .18s, background-color .25s, color .25s; }
-    .toggle { border-color: var(--line); background: var(--card); color: var(--ink); }
-    a:hover, .toggle:hover { transform: translateY(-2px); filter: brightness(.92); }
-    a:focus-visible, button:focus-visible, .skills li:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-    @media (max-width: 360px) { body { padding: 16px; } .intro { gap: 13px; } .avatar { flex-basis: 58px; width: 58px; height: 58px; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+    * { box-sizing:border-box; }
+    html { min-width:320px; overflow-x:clip; }
+    body { min-height:100vh; margin:0; padding:24px; display:grid; place-items:center; overflow-x:clip; background:var(--page); color:var(--ink); font:15px/1.5 "Cascadia Mono","Cascadia Code",Consolas,"Lucida Console",monospace; }
+    button,input { font:inherit; }
+    button,a { -webkit-tap-highlight-color:transparent; }
+    .pressed { transform:scale(.96); box-shadow:var(--press-shadow); }
+    button:focus-visible,a:focus-visible,input:focus-visible { outline:2px solid var(--focus-inner); outline-offset:-4px; box-shadow:0 0 0 3px var(--focus-outer); }
+    .terminal button:focus-visible,.terminal input:focus-visible { outline-color:var(--terminal-ink); outline-offset:2px; box-shadow:0 0 0 3px var(--terminal-bg); }
+
+    /* Full-screen, selectable PowerShell-style terminal */
+    .terminal { position:fixed; z-index:0; inset:0; display:flex; flex-direction:column; overflow:hidden; background:var(--terminal-bg); color:var(--terminal-ink); }
+    .terminal-bar { flex:none; min-height:36px; display:flex; align-items:center; gap:12px; padding:5px 12px; border-bottom:1px solid var(--terminal-border); background:var(--terminal-bg); }
+    .terminal-title { margin-right:auto; font-size:12px; }
+    .window-controls { display:flex; gap:7px; }
+    .window-dot { width:19px; height:19px; padding:0; border:1px solid var(--terminal-ink); border-radius:50%; background:var(--terminal-control); color:var(--terminal-control-ink); cursor:pointer; line-height:1; transition:background .15s,transform .15s; }
+    .window-dot:hover { background:var(--terminal-hover); }
+    .window-dot:active,.action:active,.skill:active { transform:scale(.96); }
+    .terminal-content { flex:1; min-height:0; overflow:auto; padding:12px 16px 8px; scrollbar-color:var(--terminal-scroll-thumb) var(--terminal-scroll-track); }
+    #terminal-output { min-height:100%; font-size:12px; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; user-select:text; }
+    .terminal-line { min-height:1.45em; }
+    .error-line { font-weight:700; }
+    .terminal-input-row { flex:none; display:flex; align-items:center; gap:8px; padding:9px 14px max(10px,env(safe-area-inset-bottom)); border-top:1px solid var(--terminal-border); background:var(--terminal-bg); }
+    .prompt { flex:none; font-size:12px; }
+    #command-input { flex:1; min-width:0; border:0; outline:0; background:transparent; color:var(--terminal-ink); caret-color:var(--terminal-ink); font-size:14px; }
+    .cursor { display:inline-block; width:.62em; height:1em; margin-left:2px; vertical-align:-.12em; background:var(--terminal-ink); animation:blink 1s steps(2,end) infinite; }
+    .skip-intro { flex:none; padding:4px 8px; border:1px solid var(--terminal-ink); background:var(--terminal-control); color:var(--terminal-control-ink); cursor:pointer; font-size:11px; transition:background .15s; }
+    .skip-intro:hover { background:var(--terminal-hover); }
+    .terminal[data-minimized="true"] .terminal-content,.terminal[data-minimized="true"] .terminal-input-row { display:none; }
+    .terminal[data-maximized="true"] .terminal-bar { min-height:44px; }
+    @keyframes blink { 50% { opacity:0; } }
+
+    /* Profile card */
+    .wrap { position:relative; z-index:2; width:min(100%,500px); margin:auto; }
+    .topbar { display:flex; justify-content:flex-end; margin-bottom:12px; }
+    .theme-toggle,.action { min-height:42px; padding:8px 12px; border:1px solid var(--accent); border-radius:3px; background:var(--accent); color:var(--accent-ink); text-decoration:none; cursor:pointer; transition:transform .15s,background .15s,box-shadow .15s; }
+    .theme-toggle { display:inline-flex; align-items:center; gap:8px; }
+    .theme-icon { width:16px; height:16px; flex:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+    .theme-toggle:hover,.action:hover { background:var(--accent-hover); box-shadow:0 0 0 1px var(--accent); }
+    .card { padding:clamp(22px,6vw,36px); border:1px solid var(--line); border-radius:4px; background:var(--card); color:var(--ink); box-shadow:var(--shadow); }
+    .intro { display:flex; align-items:center; gap:16px; }
+    .avatar { width:66px; height:66px; flex:none; display:grid; place-items:center; border:1px solid var(--accent); background:var(--accent); color:var(--accent-ink); font-size:20px; font-weight:800; }
+    h1 { margin:0; font-size:clamp(24px,7vw,34px); line-height:1.15; letter-spacing:-.04em; overflow-wrap:anywhere; }
+    .role { margin:5px 0 0; color:var(--muted); }
+    .bio { margin:22px 0; color:var(--muted); }
+    h2 { margin:0 0 11px; font-size:12px; letter-spacing:.1em; text-transform:uppercase; }
+    .skills { display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
+    .skill { max-width:100%; min-height:36px; padding:6px 10px; border:1px solid var(--accent); border-radius:3px; background:var(--accent); color:var(--accent-ink); cursor:pointer; overflow-wrap:anywhere; transition:transform .15s,box-shadow .15s,background .15s; }
+    .skill:hover { background:var(--accent-hover); box-shadow:0 0 0 2px var(--line); }
+    .links { display:flex; flex-wrap:wrap; gap:9px; margin-top:22px; }
+    .terminal-hint { margin:14px 0 0; color:var(--muted); font-size:12px; }
+    kbd { padding:2px 5px; border:1px solid var(--line); border-radius:2px; font:inherit; }
+    .toast { position:fixed; z-index:4; left:50%; bottom:20px; width:max-content; max-width:calc(100% - 32px); padding:10px 14px; border:1px solid var(--toast-border); background:var(--toast-bg); color:var(--toast-ink); text-align:center; overflow-wrap:anywhere; opacity:0; transform:translate(-50%,8px); pointer-events:none; transition:opacity .18s,transform .18s; }
+    .toast[data-visible="true"] { opacity:1; transform:translate(-50%,0); }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    @media (max-width:600px) {
+      body { padding:56px 12px 72px; }
+      .terminal-bar { position:absolute; inset:0 0 auto; }
+      .terminal-content { padding:46px 10px 8px; }
+      #terminal-output { font-size:10px; }
+      .terminal-input-row { position:sticky; bottom:0; }
+      .prompt { font-size:10px; }
+      .skip-intro { padding:4px 6px; }
+      .avatar { width:56px; height:56px; }
+      .card { padding:22px 18px; }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } .cursor { animation:none!important; opacity:1; } }
   </style>
 </head>
 <body>
+  <section class="terminal" id="terminal" role="region" aria-label="Interactive PowerShell-style profile terminal">
+    <header class="terminal-bar">
+      <span class="terminal-title">Windows PowerShell</span>
+      <div class="window-controls" aria-label="Terminal window controls">
+        <button class="window-dot" type="button" data-terminal-action="minimize" aria-label="Minimize terminal">_</button>
+        <button class="window-dot" type="button" data-terminal-action="maximize" aria-label="Toggle terminal size">□</button>
+        <button class="window-dot" type="button" data-terminal-action="close" aria-label="Clear terminal">×</button>
+      </div>
+    </header>
+    <div class="terminal-content" id="terminal-scroll">
+      <div id="terminal-output" role="log" aria-live="off" aria-relevant="additions text"></div>
+    </div>
+    <form class="terminal-input-row" id="command-form" autocomplete="off">
+      <label class="prompt" for="command-input">PS C:\Users\Gregory&gt;</label>
+      <input id="command-input" aria-label="Enter terminal command" spellcheck="false" autocapitalize="off">
+      <span class="cursor" aria-hidden="true"></span>
+      <button class="skip-intro" id="skip-intro" type="button">Skip intro</button>
+    </form>
+  </section>
   <main class="wrap">
-    <header><button class="toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark mode</span></button></header>
+    <header class="topbar"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="theme-icon" id="moon-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.2 15.3A8.6 8.6 0 0 1 8.7 3.8 8.8 8.8 0 1 0 20.2 15.3Z"/></svg><svg class="theme-icon" id="sun-icon" aria-hidden="true" viewBox="0 0 24 24" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>Theme: <span id="theme-label">Light</span></span></button></header>
     <article class="card" aria-labelledby="profile-name">
-      <div class="intro"><div class="avatar" aria-hidden="true">GD</div><div><h1 id="profile-name">Gregory Dearham</h1><p class="role">AI / Agent Architect</p></div></div>
-      <p class="bio">I build guardrailed AI agents and end-to-end web platforms, with a focus on secure tools, retrieval, and practical AI systems.</p>
-      <section aria-labelledby="skills-heading"><h2 id="skills-heading">Technical skills</h2><ul class="skills"><li>Python</li><li>RAG &amp; MCP</li><li>AI Agent Architecture</li></ul></section>
-      <!-- PERSONALIZE LINKS: Replace # with your GitHub profile and email URL. -->
-      <nav class="links" aria-label="Profile links"><a href="https://github.com/Do0vm/">GitHub</a><a href="mailto:gregory.dearham@gmail.com">Email</a></nav>
+      <div class="intro"><div class="avatar" id="profile-initials" aria-hidden="true"></div><div><h1 id="profile-name"></h1><p class="role" id="profile-role"></p></div></div>
+      <p class="bio" id="profile-bio"></p>
+      <section aria-labelledby="skills-heading"><h2 id="skills-heading">Technical skills</h2><ul class="skills" id="profile-skills"></ul></section>
+      <nav class="links" aria-label="Profile links">
+        <a class="action" id="github-link" target="_blank" rel="noopener">GitHub</a>
+        <a class="action" id="portfolio-link" target="_blank" rel="noopener">Portfolio</a>
+        <a class="action" id="email-link">Email</a>
+        <button class="action" id="copy-email" type="button">Copy email</button>
+      </nav>
+      <p class="terminal-hint">Explore the terminal with <kbd>help</kbd>, <kbd>cv</kbd>, <kbd>projects</kbd>, or <kbd>experience</kbd>.</p>
     </article>
+    <p class="sr-only" id="cv-summary"></p>
   </main>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <script>
-    const root = document.documentElement;
-    const button = document.getElementById('theme-toggle');
-    const label = document.getElementById('theme-label');
-    const icon = document.getElementById('theme-icon');
-    // Keep the editable profile copy together above; only theme behavior lives here.
-    function updateButton() {
-      const dark = root.dataset.theme === 'dark';
-      label.textContent = dark ? 'Light mode' : 'Dark mode';
-      icon.textContent = dark ? '☀' : '☾';
-      button.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
-      button.setAttribute('aria-pressed', String(dark));
-    }
-    updateButton();
-    button.addEventListener('click', () => {
-      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next;
-      try { localStorage.setItem('profile-theme', next); } catch (_) {}
-      updateButton();
-    });
+    (() => {
+      'use strict';
+      const DATA = PROFILE_DATA;
+
+      // THEME: initialize before paint in head; all updates share this function.
+      const root=document.documentElement, themeButton=document.getElementById('theme-toggle');
+      const themeLabel=document.getElementById('theme-label');
+      const moonIcon=document.getElementById('moon-icon'), sunIcon=document.getElementById('sun-icon');
+      function setTheme(theme,announce=true,persist=true) {
+        root.dataset.theme=theme;
+        if(persist)try { localStorage.setItem('profile-theme',theme); } catch (_) {}
+        const dark=theme==='dark';
+        themeLabel.textContent=dark?'Dark':'Light';
+        moonIcon.hidden=dark;sunIcon.hidden=!dark;
+        themeButton.setAttribute('aria-label',`Switch to ${dark?'light':'dark'} mode`);
+        themeButton.setAttribute('aria-pressed',String(dark));
+        if(announce) feedback.toast(`Theme set to ${theme}.`);
+      }
+
+      // FEEDBACK: accessible toast and short pressed-state feedback.
+      const toastNode=document.getElementById('toast'); let toastTimer;
+      const feedback={
+        toast(message){toastNode.textContent=message;toastNode.dataset.visible='true';clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastNode.dataset.visible='false',2200);},
+        press(node){node.classList.add('pressed');setTimeout(()=>node.classList.remove('pressed'),160);}
+      };
+      document.addEventListener('click',(event)=>{const control=event.target.closest('button,.action,.skill');if(control)feedback.press(control);});
+
+      // CARD: render directly from DATA, using textContent for all user-facing text.
+      function renderCard(){
+        document.getElementById('profile-name').textContent=DATA.name;
+        document.getElementById('profile-role').textContent=DATA.role;
+        document.getElementById('profile-initials').textContent=DATA.initials;
+        document.getElementById('profile-bio').textContent=DATA.profile;
+        const skills=document.getElementById('profile-skills');
+        DATA.skills.forEach((skill,index)=>{const li=document.createElement('li');const button=document.createElement('button');button.type='button';button.className='skill';button.textContent=skill.name;button.dataset.skill=String(index);button.setAttribute('aria-label',`Show skill: ${skill.name}`);li.append(button);skills.append(li);});
+        const git=document.getElementById('github-link');git.href=DATA.github;
+        const portfolio=document.getElementById('portfolio-link');portfolio.href=DATA.portfolio;
+        const email=document.getElementById('email-link');email.href=`mailto:${DATA.email}`;
+        document.getElementById('cv-summary').textContent=`${DATA.name}, ${DATA.role}. ${DATA.location}. ${DATA.profile} Core skills: ${DATA.skills.map(x=>x.name).join(', ')}.`;
+        document.title=`${DATA.name} — ${DATA.role}`;
+      }
+
+      // TERMINAL: selectable output, abortable typewriter, bounded history, safe command registry.
+      const output=document.getElementById('terminal-output'), scroller=document.getElementById('terminal-scroll');
+      const input=document.getElementById('command-input'), form=document.getElementById('command-form');
+      const terminal=document.getElementById('terminal');
+      scroller.addEventListener('click',()=>{if(!getSelection()?.toString())input.focus();});
+      const HISTORY_LIMIT=500; let introController=null, introActive=false, introRunId=0;
+      const commandHistory=[]; let historyIndex=0;
+      function appendLine(text,className=''){
+        const line=document.createElement('div');line.className=`terminal-line ${className}`;line.textContent=text;output.append(line);
+        while(output.childElementCount>HISTORY_LIMIT)output.firstElementChild.remove();
+        scroller.scrollTop=scroller.scrollHeight;return line;
+      }
+      function delay(ms,signal){return new Promise((resolve)=>{if(signal.aborted)return resolve();let timer;const done=()=>{clearTimeout(timer);signal.removeEventListener('abort',done);resolve();};timer=setTimeout(done,ms);signal.addEventListener('abort',done,{once:true});});}
+      function waitUntilVisible(signal){return new Promise((resolve)=>{if(!document.hidden||signal.aborted)return resolve();const finish=()=>{document.removeEventListener('visibilitychange',check);signal.removeEventListener('abort',finish);resolve();};const check=()=>{if(!document.hidden)finish();};document.addEventListener('visibilitychange',check);signal.addEventListener('abort',finish,{once:true});});}
+      async function typeLine(text,signal,pace){
+        const line=appendLine('');
+        for(let i=0;i<text.length;i++){
+          if(signal.aborted)return;
+          if(document.hidden)await waitUntilVisible(signal);
+          line.textContent+=text[i];
+          if(!matchMedia('(prefers-reduced-motion: reduce)').matches)await delay(pace+Math.random()*40,signal);
+        }
+      }
+      async function intro(){
+        introActive=true;introController=new AbortController();const signal=introController.signal;const id=++introRunId;
+        const steps=startupSteps();
+        for(const [command,lines] of steps){if(signal.aborted)break;await typeLine(`PS C:\\Users\\Gregory> ${command}`,signal,28);for(const line of lines){if(signal.aborted)break;appendLine(line);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)await delay(24+Math.random()*30,signal);}}
+        if(id===introRunId){introActive=false;document.getElementById('skip-intro').hidden=true;appendLine('PS C:\\Users\\Gregory> Ready. Type help for commands.');}
+      }
+      function startupSteps(){return [
+          ['whoami',[`${DATA.name.toLowerCase().replaceAll(' ','-')}\\ai-agent-architect`]],
+          ['.\\banner.ps1',bannerLines()],
+          ['.\\status.ps1',[`Status : ${DATA.location.split('·').pop().trim().toLowerCase()}`,'Type help to explore the profile.']]
+      ];}
+      function skipIntro(){if(!introActive)return;introController.abort();introActive=false;introRunId++;document.getElementById('skip-intro').hidden=true;appendLine('PS C:\\Users\\Gregory> Intro skipped. Type help for commands.');input.focus();}
+      function bannerLines(){return ['+------------------------------------------------------------------------------+',`|  ${DATA.name.toUpperCase()}  /  ${DATA.role}`,'|  [ AGENT ]----[ GUARD ]----[ RAG ]----[ MCP ]----[ EVALS ]','+------------------------------------------------------------------------------+'];}
+      function cvLines(){return [`${DATA.name} — ${DATA.role}`,DATA.location,`Email: ${DATA.email}`,`GitHub: ${DATA.github.replace('https://','')}`,`Portfolio: ${DATA.portfolio.replace('https://','')}`,'','[ PROFILE ]',...wrapText(DATA.profile,76),'','[ CORE SKILLS ]',...DATA.skills.map(x=>`[x] ${x.name}: ${x.detail}`),'','[ PROJECTS ]',...DATA.projects.map((p,i)=>`${String(i+1).padStart(2,'0')}  ${p.name} — ${p.detail}`),'','[ AUTOMATED CHECKS ]',...DATA.checks.map(x=>`${x.label.padEnd(26)} ${x.bar} ${x.value}`),'','[ WHAT EACH PROJECT DEMONSTRATES ]',...DATA.demonstrates,'','[ EXPERIENCE ]',...DATA.experience,'','[ CERTIFICATIONS ]',...DATA.certifications.map(x=>`[x] ${x}`),'','[ EDUCATION ]',...DATA.education,'','[ LANGUAGES ]',...DATA.languages];}
+      function wrapText(text,width){const words=text.split(/\s+/);const lines=[];let line='';for(const word of words){if((line+' '+word).trim().length>width){lines.push(line);line=word;}else line=(line+' '+word).trim();}if(line)lines.push(line);return lines;}
+      function skillLines(){return DATA.skills.map((s,i)=>`${String(i+1).padStart(2,'0')} ${s.name.padEnd(30)} [${'#'.repeat(Math.max(3,Math.min(18,s.name.length)))}${'-'.repeat(Math.max(0,18-Math.min(18,s.name.length)))}]`);}
+      function showList(title,items){return [`[ ${title.toUpperCase()} ]`,...items.map((item,i)=>`${String(i+1).padStart(2,'0')}  ${item}`)];}
+      async function copyEmail(){let ok=false;try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(DATA.email);ok=true;}}catch(_){}if(!ok){const area=document.createElement('textarea');area.value=DATA.email;area.setAttribute('readonly','');area.style.cssText='position:fixed;left:-9999px;top:0';document.body.append(area);area.select();try{ok=document.execCommand('copy');}catch(_){}area.remove();}feedback.toast(ok?'Email copied ✓':`Could not copy. Email: ${DATA.email}`);return ok;}
+      const commands={
+        help:()=>['Commands: help, whoami, cv, skills, projects, experience, contact, education, certs, banner, theme, clear, copy-email, github, portfolio.'],
+        whoami:()=>[`${DATA.name.toLowerCase().replaceAll(' ','-')}\\ai-agent-architect`],
+        cv:()=>cvLines(),skills:()=>skillLines(),projects:()=>['[ AI PROJECTS ]',...DATA.projects.map((project,i)=>`${String(i+1).padStart(2,'0')} ${project.name.padEnd(22)} [${'#'.repeat(12)}] ${project.detail}`),'','[ AUTOMATED CHECKS ]',...DATA.checks.map(x=>`${x.label.padEnd(26)} ${x.bar} ${x.value}`)],experience:()=>showList('Experience',DATA.experience),
+        contact:()=>[DATA.location,`Email: ${DATA.email}`,`GitHub: ${DATA.github}`,`Portfolio: ${DATA.portfolio}`],
+        education:()=>showList('Education',DATA.education),certs:()=>showList('Certifications',DATA.certifications),banner:()=>bannerLines(),
+        theme:()=>{setTheme(root.dataset.theme==='dark'?'light':'dark');return [`[ok] theme set to ${root.dataset.theme}`];},
+        clear:()=>{output.replaceChildren();return[];},
+        'copy-email':async()=>{const ok=await copyEmail();return[ok?'[ok] email copied':'[error] clipboard unavailable'];},
+        github:()=>{window.open(DATA.github,'_blank','noopener');return['[ok] GitHub profile opened in a new tab.'];},
+        portfolio:()=>{window.open(DATA.portfolio,'_blank','noopener');return['[ok] Portfolio opened in a new tab.'];},
+        skill:(args)=>{const item=DATA.skills.find((s)=>s.name.toLowerCase().includes(args.join(' ').toLowerCase()));return item?[item.name,`  ${item.detail}`]:['Usage: skill <name>'];}
+      };
+      async function runCommand(raw,{echo=true,animate=false}={}){
+        const text=raw.trim();if(!text)return;
+        output.setAttribute('aria-live','polite');
+        if(echo)appendLine(`PS C:\\Users\\Gregory> ${text}`);
+        const [name,...args]=text.split(/\s+/);const handler=commands[name.toLowerCase()];
+        if(!handler){appendLine(`The term '${name}' is not recognized as the name of a cmdlet, function, script file, or operable program.`,'error-line');feedback.toast(`Unknown command: ${name}`);return;}
+        try{const result=await handler(args);if(Array.isArray(result)){for(const line of result){if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)await typeLine(String(line),new AbortController().signal,6);else appendLine(String(line));if(name.toLowerCase()==='cv'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)await new Promise((resolve)=>setTimeout(resolve,22));}}}catch(error){appendLine(`[error] ${error.message}`,'error-line');}
+        if(!['theme','copy-email','clear'].includes(name.toLowerCase()))feedback.toast(`${name} command complete.`);
+      }
+      form.addEventListener('submit',(event)=>{event.preventDefault();const value=input.value;if(value.trim()){commandHistory.push(value);historyIndex=commandHistory.length;runCommand(value);}input.value='';});
+      input.addEventListener('keydown',(event)=>{
+        if(event.key==='ArrowUp'){event.preventDefault();historyIndex=Math.max(0,historyIndex-1);input.value=commandHistory[historyIndex]||'';}
+        else if(event.key==='ArrowDown'){event.preventDefault();historyIndex=Math.min(commandHistory.length,historyIndex+1);input.value=commandHistory[historyIndex]||'';}
+        else if(event.key==='Tab'){event.preventDefault();const prefix=input.value.toLowerCase();const matches=Object.keys(commands).filter((x)=>x.startsWith(prefix));if(matches.length===1)input.value=matches[0];else if(matches.length)appendLine(matches.join('  '));}
+        else if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='l'){event.preventDefault();commands.clear();}
+      });
+      function invoke(command){skipIntro();runCommand(command,{animate:true});}
+
+      // INIT: wire profile actions into the same command registry and theme function.
+      renderCard();setTheme(root.dataset.theme,false,false);
+      themeButton.addEventListener('click',()=>invoke('theme'));
+      document.getElementById('skip-intro').addEventListener('click',skipIntro);
+      document.getElementById('copy-email').addEventListener('click',()=>invoke('copy-email'));
+      document.getElementById('github-link').addEventListener('click',(event)=>{event.preventDefault();invoke('github');});
+      document.getElementById('portfolio-link').addEventListener('click',(event)=>{event.preventDefault();invoke('portfolio');});
+      document.getElementById('email-link').addEventListener('click',(event)=>{event.preventDefault();invoke('contact');window.location.href=`mailto:${DATA.email}`;});
+      document.getElementById('profile-skills').addEventListener('click',(event)=>{const button=event.target.closest('[data-skill]');if(button){const skill=DATA.skills[Number(button.dataset.skill)];invoke(`skill ${skill.name}`);}});
+      document.querySelectorAll('[data-terminal-action]').forEach((button)=>button.addEventListener('click',()=>{
+        skipIntro();
+        const action=button.dataset.terminalAction;
+        if(action==='minimize'){terminal.dataset.minimized=terminal.dataset.minimized!=='true';feedback.toast(terminal.dataset.minimized==='true'?'Terminal minimized':'Terminal restored');}
+        if(action==='maximize'){terminal.dataset.maximized=terminal.dataset.maximized!=='true';feedback.toast(terminal.dataset.maximized==='true'?'Terminal maximized':'Terminal restored');}
+        if(action==='close'){output.replaceChildren();feedback.toast('Terminal cleared');}
+        appendLine(`[ok] terminal ${action}`);feedback.toast(`Terminal ${action}.`);
+      }));
+      window.addEventListener('keydown',()=>{if(introActive)skipIntro();});
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches)intro();
+      else {document.getElementById('skip-intro').hidden=true;for(const [command,lines] of startupSteps()){appendLine(`PS C:\\Users\\Gregory> ${command}`);lines.forEach(appendLine);}appendLine('PS C:\\Users\\Gregory> Ready. Type help for commands.');}
+    })();
   </script>
 </body>
 </html>
