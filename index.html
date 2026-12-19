@@ -1,44 +1,73 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <title>Gregory Dearham — Profile</title>
+  <!-- PERSONALIZE: Edit this block to update the profile (including initials and link destinations). -->
+  <script>
+    (() => {
+      let choice;
+      try { choice = localStorage.getItem('profile-theme'); } catch (_) {}
+      const theme = choice === 'light' || choice === 'dark' ? choice
+        : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <title>Your Name — Profile</title>
   <style>
-    :root { color-scheme: light; --page:#f2f7f5; --card:#fff; --ink:#26343a; --muted:#66777d; --accent:#008477; --line:#dce8e4; --soft:#e8f3ef; --shadow:0 24px 70px #153c3020; }
-    [data-theme="dark"] { color-scheme:dark; --page:#111a1b; --card:#1b2829; --ink:#e9f2ef; --muted:#a4b6b3; --accent:#55d2b5; --line:#334746; --soft:#263a37; --shadow:0 24px 70px #0005; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:28px; background:radial-gradient(ellipse at 15% 8%, color-mix(in srgb,var(--accent) 12%,transparent), transparent 38%), var(--page); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; transition:background .25s,color .25s; }
-    .shell { width:min(100%, 520px); }
-    .topline { display:flex; justify-content:space-between; align-items:center; margin:0 2px 16px; color:var(--accent); font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
-    .mode { display:inline-flex; gap:8px; align-items:center; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:8px 12px; font:600 12px system-ui,sans-serif; cursor:pointer; transition:transform .15s,border-color .15s; }
-    .mode:hover { transform:translateY(-1px); border-color:var(--accent); }
-    .mode:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 42%,transparent); outline-offset:3px; }
-    .card { position:relative; overflow:hidden; padding:34px; border:1px solid var(--line); border-radius:24px; background:var(--card); box-shadow:var(--shadow); }
-    .card::before { content:""; position:absolute; inset:0 0 auto; height:5px; background:linear-gradient(90deg,var(--accent),#71cbb3); }
-    .intro { display:flex; gap:20px; align-items:center; }
-    .avatar { width:76px; height:76px; flex:none; display:grid; place-items:center; border-radius:22px; color:var(--accent); background:var(--soft); font-size:26px; font-weight:800; letter-spacing:-.05em; }
-    .eyebrow { margin:0 0 4px; color:var(--accent); font-size:11px; letter-spacing:.12em; font-weight:800; text-transform:uppercase; }
-    h1 { margin:0; font-size:clamp(27px,6vw,36px); line-height:1.1; letter-spacing:-.045em; }
-    .role { margin:7px 0 0; color:var(--muted); font-size:15px; }
-    .divider { height:1px; margin:27px 0 23px; background:var(--line); }
-    h2 { margin:0 0 13px; font-size:12px; letter-spacing:.1em; text-transform:uppercase; }
-    .skills { display:flex; flex-wrap:wrap; gap:9px; margin:0; padding:0; list-style:none; }
-    .skills li { border:1px solid var(--line); border-radius:999px; padding:8px 12px; background:var(--soft); color:var(--ink); font-size:13px; font-weight:650; }
-    .note { margin:24px 0 0; color:var(--muted); font-size:13px; }
-    @media(max-width:440px) { .card { padding:25px 22px; } .intro { gap:15px; } .avatar { width:62px;height:62px;border-radius:18px; } }
-    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none !important; } }
+    :root {
+      color-scheme: light;
+      --page: #f2f6f5; --card: #fff; --ink: #20312e; --muted: #52645f;
+      --accent: #087568; --accent-ink: #fff; --soft: #e7f2ef; --line: #cbd9d5;
+      --shadow: 0 18px 55px rgb(26 54 47 / 12%); --focus: #075ee8;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #121a19; --card: #202c2a; --ink: #f0f5f3; --muted: #bdcbc7;
+      --accent: #58c6ae; --accent-ink: #102622; --soft: #293d38; --line: #455853;
+      --shadow: 0 18px 55px rgb(0 0 0 / 30%); --focus: #9bbdff;
+    }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; padding: 24px; display: grid; place-items: center;
+      background: var(--page); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+      transition: background-color .25s, color .25s; }
+    .wrap { width: min(100%, 480px); }
+    header { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+    .card { padding: clamp(24px, 7vw, 38px); border: 1px solid var(--line); border-radius: 24px;
+      background: var(--card); box-shadow: var(--shadow); }
+    .intro { display: flex; align-items: center; gap: 18px; min-width: 0; }
+    .avatar { display: grid; place-items: center; flex: 0 0 68px; width: 68px; height: 68px;
+      border-radius: 50%; background: var(--soft); color: var(--accent); font-size: 21px; font-weight: 800; }
+    h1 { margin: 0; font-size: clamp(25px, 7vw, 34px); line-height: 1.15; letter-spacing: -.04em; overflow-wrap: anywhere; }
+    .role { margin: 5px 0 0; color: var(--muted); }
+    .bio { margin: 24px 0; color: var(--muted); }
+    h2 { margin: 0 0 12px; font-size: 12px; letter-spacing: .11em; text-transform: uppercase; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; margin: 0; padding: 0; list-style: none; }
+    .skills li { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px;
+      background: var(--soft); color: var(--ink); font-size: 13px; font-weight: 650;
+      transition: transform .18s, border-color .18s; }
+    .skills li:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    a, .toggle { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 9px 15px; border: 1px solid var(--accent); border-radius: 12px; background: var(--accent);
+      color: var(--accent-ink); font: 650 14px system-ui, sans-serif; text-decoration: none; cursor: pointer;
+      transition: transform .18s, filter .18s, background-color .25s, color .25s; }
+    .toggle { border-color: var(--line); background: var(--card); color: var(--ink); }
+    a:hover, .toggle:hover { transform: translateY(-2px); filter: brightness(.92); }
+    a:focus-visible, button:focus-visible, .skills li:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    @media (max-width: 360px) { body { padding: 16px; } .intro { gap: 13px; } .avatar { flex-basis: 58px; width: 58px; height: 58px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
   </style>
 </head>
 <body>
-  <main class="shell">
-    <div class="topline"><span>Personal profile</span><button class="mode" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark mode</span></button></div>
-    <article class="card" aria-labelledby="name">
-      <div class="intro"><div class="avatar" aria-hidden="true">GD</div><div><p class="eyebrow">Hello, I’m</p><h1 id="name">Gregory Dearham</h1><p class="role">AI / Agent Architect</p></div></div>
-      <div class="divider"></div>
-      <section aria-labelledby="skills-heading"><h2 id="skills-heading">Technical skills</h2><ul class="skills"><li>Python</li><li>RAG &amp; MCP</li><li>AI Agent Architecture</li></ul></section>
-      <p class="note">Building guardrailed AI agents, useful tools, and end-to-end web platforms.</p>
+  <main class="wrap">
+    <header><button class="toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark mode</span></button></header>
+    <article class="card" aria-labelledby="profile-name">
+      <div class="intro"><div class="avatar" aria-hidden="true">YN</div><div><h1 id="profile-name">Your Name</h1><p class="role">Your Professional Role</p></div></div>
+      <p class="bio">I enjoy building thoughtful technology that makes everyday work simpler.</p>
+      <section aria-labelledby="skills-heading"><h2 id="skills-heading">Technical skills</h2><ul class="skills"><li>Skill One</li><li>Skill Two</li><li>Skill Three</li></ul></section>
+      <!-- PERSONALIZE LINKS: Replace # with your GitHub profile and email URL. -->
+      <nav class="links" aria-label="Profile links"><a href="#">GitHub</a><a href="#">Email</a></nav>
     </article>
   </main>
   <script>
@@ -46,22 +75,19 @@
     const button = document.getElementById('theme-toggle');
     const label = document.getElementById('theme-label');
     const icon = document.getElementById('theme-icon');
-    const saved = localStorage.getItem('profile-theme');
-    const initial = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    function setTheme(theme) {
-      root.dataset.theme = theme;
-      const dark = theme === 'dark';
+    function updateButton() {
+      const dark = root.dataset.theme === 'dark';
       label.textContent = dark ? 'Light mode' : 'Dark mode';
       icon.textContent = dark ? '☀' : '☾';
-      button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      button.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
       button.setAttribute('aria-pressed', String(dark));
-      document.title = 'Gregory Dearham — Profile';
     }
-    setTheme(initial);
+    updateButton();
     button.addEventListener('click', () => {
       const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      setTheme(next);
-      localStorage.setItem('profile-theme', next);
+      root.dataset.theme = next;
+      try { localStorage.setItem('profile-theme', next); } catch (_) {}
+      updateButton();
     });
   </script>
 </body>
