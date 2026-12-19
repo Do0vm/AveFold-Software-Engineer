@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Gregory Dearham — Profile</title>
+  <style>
+    :root { color-scheme: light; --page:#f2f7f5; --card:#fff; --ink:#26343a; --muted:#66777d; --accent:#008477; --line:#dce8e4; --soft:#e8f3ef; --shadow:0 24px 70px #153c3020; }
+    [data-theme="dark"] { color-scheme:dark; --page:#111a1b; --card:#1b2829; --ink:#e9f2ef; --muted:#a4b6b3; --accent:#55d2b5; --line:#334746; --soft:#263a37; --shadow:0 24px 70px #0005; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:28px; background:radial-gradient(ellipse at 15% 8%, color-mix(in srgb,var(--accent) 12%,transparent), transparent 38%), var(--page); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; transition:background .25s,color .25s; }
+    .shell { width:min(100%, 520px); }
+    .topline { display:flex; justify-content:space-between; align-items:center; margin:0 2px 16px; color:var(--accent); font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    .mode { display:inline-flex; gap:8px; align-items:center; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:8px 12px; font:600 12px system-ui,sans-serif; cursor:pointer; transition:transform .15s,border-color .15s; }
+    .mode:hover { transform:translateY(-1px); border-color:var(--accent); }
+    .mode:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 42%,transparent); outline-offset:3px; }
+    .card { position:relative; overflow:hidden; padding:34px; border:1px solid var(--line); border-radius:24px; background:var(--card); box-shadow:var(--shadow); }
+    .card::before { content:""; position:absolute; inset:0 0 auto; height:5px; background:linear-gradient(90deg,var(--accent),#71cbb3); }
+    .intro { display:flex; gap:20px; align-items:center; }
+    .avatar { width:76px; height:76px; flex:none; display:grid; place-items:center; border-radius:22px; color:var(--accent); background:var(--soft); font-size:26px; font-weight:800; letter-spacing:-.05em; }
+    .eyebrow { margin:0 0 4px; color:var(--accent); font-size:11px; letter-spacing:.12em; font-weight:800; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(27px,6vw,36px); line-height:1.1; letter-spacing:-.045em; }
+    .role { margin:7px 0 0; color:var(--muted); font-size:15px; }
+    .divider { height:1px; margin:27px 0 23px; background:var(--line); }
+    h2 { margin:0 0 13px; font-size:12px; letter-spacing:.1em; text-transform:uppercase; }
+    .skills { display:flex; flex-wrap:wrap; gap:9px; margin:0; padding:0; list-style:none; }
+    .skills li { border:1px solid var(--line); border-radius:999px; padding:8px 12px; background:var(--soft); color:var(--ink); font-size:13px; font-weight:650; }
+    .note { margin:24px 0 0; color:var(--muted); font-size:13px; }
+    @media(max-width:440px) { .card { padding:25px 22px; } .intro { gap:15px; } .avatar { width:62px;height:62px;border-radius:18px; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="topline"><span>Personal profile</span><button class="mode" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark mode</span></button></div>
+    <article class="card" aria-labelledby="name">
+      <div class="intro"><div class="avatar" aria-hidden="true">GD</div><div><p class="eyebrow">Hello, I’m</p><h1 id="name">Gregory Dearham</h1><p class="role">AI / Agent Architect</p></div></div>
+      <div class="divider"></div>
+      <section aria-labelledby="skills-heading"><h2 id="skills-heading">Technical skills</h2><ul class="skills"><li>Python</li><li>RAG &amp; MCP</li><li>AI Agent Architecture</li></ul></section>
+      <p class="note">Building guardrailed AI agents, useful tools, and end-to-end web platforms.</p>
+    </article>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const button = document.getElementById('theme-toggle');
+    const label = document.getElementById('theme-label');
+    const icon = document.getElementById('theme-icon');
+    const saved = localStorage.getItem('profile-theme');
+    const initial = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      const dark = theme === 'dark';
+      label.textContent = dark ? 'Light mode' : 'Dark mode';
+      icon.textContent = dark ? '☀' : '☾';
+      button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      button.setAttribute('aria-pressed', String(dark));
+      document.title = 'Gregory Dearham — Profile';
+    }
+    setTheme(initial);
+    button.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+      localStorage.setItem('profile-theme', next);
+    });
+  </script>
+</body>
+</html>
