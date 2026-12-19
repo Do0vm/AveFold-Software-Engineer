@@ -13,7 +13,7 @@
       document.documentElement.dataset.theme = theme;
     })();
   </script>
-  <title>Your Name — Profile</title>
+  <title>Gregory Dearham — Profile</title>
   <style>
     :root {
       color-scheme: light;
@@ -63,11 +63,11 @@
   <main class="wrap">
     <header><button class="toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark mode</span></button></header>
     <article class="card" aria-labelledby="profile-name">
-      <div class="intro"><div class="avatar" aria-hidden="true">YN</div><div><h1 id="profile-name">Your Name</h1><p class="role">Your Professional Role</p></div></div>
-      <p class="bio">I enjoy building thoughtful technology that makes everyday work simpler.</p>
-      <section aria-labelledby="skills-heading"><h2 id="skills-heading">Technical skills</h2><ul class="skills"><li>Skill One</li><li>Skill Two</li><li>Skill Three</li></ul></section>
+      <div class="intro"><div class="avatar" aria-hidden="true">GD</div><div><h1 id="profile-name">Gregory Dearham</h1><p class="role">AI / Agent Architect</p></div></div>
+      <p class="bio">I build guardrailed AI agents and end-to-end web platforms, with a focus on secure tools, retrieval, and practical AI systems.</p>
+      <section aria-labelledby="skills-heading"><h2 id="skills-heading">Technical skills</h2><ul class="skills"><li>Python</li><li>RAG &amp; MCP</li><li>AI Agent Architecture</li></ul></section>
       <!-- PERSONALIZE LINKS: Replace # with your GitHub profile and email URL. -->
-      <nav class="links" aria-label="Profile links"><a href="#">GitHub</a><a href="#">Email</a></nav>
+      <nav class="links" aria-label="Profile links"><a href="https://github.com/Do0vm/">GitHub</a><a href="mailto:gregory.dearham@gmail.com">Email</a></nav>
     </article>
   </main>
   <script>
@@ -75,6 +75,7 @@
     const button = document.getElementById('theme-toggle');
     const label = document.getElementById('theme-label');
     const icon = document.getElementById('theme-icon');
+    // Keep the editable profile copy together above; only theme behavior lives here.
     function updateButton() {
       const dark = root.dataset.theme === 'dark';
       label.textContent = dark ? 'Light mode' : 'Dark mode';
